@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Warm-up Instagram stories for the closed-account reel (1080x1920, light brand theme).
+"""Two warm-up Instagram stories (image + video slate) for the closed-account reel (1080x1920, light brand theme).
 Usage: python3 stories.py SRC_DIR OUT_DIR
 SRC_DIR: work.mp4, vid2.mp4, shot_wa1.jpg (optional logo.png). Interactive stickers (poll, quiz,
 slider, countdown) are added in the Instagram app in the empty zones marked in the README."""
@@ -95,55 +95,17 @@ def save(c, name, zone=None):
     c.convert("RGB").save(os.path.join(OUT, name + ".jpg"), quality=95)
     if zone: sticker_zone(c, *zone).convert("RGB").save(os.path.join(OUT, name + "_guide.jpg"), quality=80)
 
-# 1 — poll: hook question
+# Story 1 — hook + teaser + poll (single image)
 c = bg(); logo(c)
-pill(c, 520, "СҰРАҚ")
-lines(c, 600, [("Банк шотыңыз", F_BIG, INK), ("жабылып қалған", F_BIG, INK), ("кезі болды ма?", F_BIG, "grad")])
-text(c, W / 2, 1000, "Kaspi Pay, депозит — бәрі арестте…", F_SM, MUTED)
-save(c, "story1_poll", (1320, 300))
+pill(c, 400, "КЛИЕНТ КЕЙСІ")
+text(c, W / 2, 430, "9 АЙ", F_HUGE, "grad")
+lines(c, 705, [("клиенттің банк шоты", F_H1, INK), ("жабық тұрды", F_H1, INK)])
+y = card(c, Image.open(os.path.join(SRC, "shot_wa1.jpg")), W / 2, 1075, 900)
+text(c, W / 2, y + 45, "Сізде де болды ма?", F_BIG, "grad")
+save(c, "story1_poll", (1500, 200))
 
-# 2 — teaser: 9 months + screenshot
+# Story 2 (video) end slate
 c = bg(); logo(c)
-pill(c, 460, "КЛИЕНТ КЕЙСІ")
-text(c, W / 2, 500, "9 АЙ", F_HUGE, "grad")
-lines(c, 780, [("клиенттің банк шоты", F_H1, INK), ("жабық тұрды", F_H1, INK)])
-y = card(c, Image.open(os.path.join(SRC, "shot_wa1.jpg")), W / 2, 1220, 960)
-lines(c, y + 70, [("Наурыз айынан бері…", F_H2, ACCENT)])
-save(c, "story2_teaser")
-
-# 3 — client's words + "relatable?" slider
-c = bg(); logo(c)
-pill(c, 330, "КЛИЕНТТІҢ ӨЗ СӨЗІ")
-v2 = frame(os.path.join(SRC, "vid2.mp4"), 10.0)
-box = (402, 192, 494, 284); v2.paste(v2.crop(box).filter(ImageFilter.GaussianBlur(9)), box[:2])
-y = card(c, v2.crop((0, 20, 590, 560)), W / 2, 395 + 540 * 760 / 590 / 2, 760)
-y = lines(c, y + 50, [("«Налогқа барсам — медстрахқа бар,", F_H2, INK),
-                      ("ЦОН-ға бар, ЕНПФ-ке бар дейді…»", F_H2, INK)])
-text(c, W / 2, y + 20, "Таныс жағдай ма?", F_BIG, "grad")
-save(c, "story3_slider", (1540, 150))
-
-# 4 — quiz
-c = bg(); logo(c)
-pill(c, 430, "ТЕСТ")
-lines(c, 500, [("Сіздің ойыңызша,", F_BIG, INK), ("мәселе неде", F_BIG, INK), ("болды?", F_BIG, "grad")])
-d = ImageDraw.Draw(c)
-for i, ch in enumerate(["Салық", "Медстрах", "ЦОН", "ЕНПФ"]):
-    pass
-text(c, W / 2, 900, "4 мекеме, 9 ай, нақты жауап — жоқ", F_SM, MUTED)
-save(c, "story4_quiz", (1300, 520))
-
-# 5 — announce with photo
-c = bg()
-ph = frame(os.path.join(SRC, "work.mp4"), 16.0)
-z, fx, fy = 1.4, 470, 900; ww, wh = W / z, 1150 / z
-x0 = min(max(fx - ww / 2, 0), 1080 - ww); y0 = min(max(fy - wh / 2, 0), 1920 - wh)
-ph = ph.resize((W, 1150), Image.LANCZOS, box=(x0, y0, x0 + ww, y0 + wh)).convert("RGBA")
-a = np.zeros((1150, W), np.float32); yy = np.arange(1150)[:, None]
-a[:] = 255 * (1 - np.clip((yy - 750) / 400, 0, 1) ** 1.2)
-ph.putalpha(Image.fromarray(a.astype(np.uint8))); c.alpha_composite(ph, (0, 0))
-top = Image.new("RGBA", (W, 420), (251, 249, 254, 0))
-top.putalpha(Image.fromarray((np.clip((420 - np.arange(420)[:, None]) / 420, 0, 1) ** 1.5 * 230 * np.ones((1, W))).astype(np.uint8)))
-c.alpha_composite(top, (0, 0)); logo(c)
-y = lines(c, 1040, [("Шот қалай ашылды?", F_BIG, INK), ("Толық оқиға — жақында Reels-те", F_H2, "grad")], gap=6)
-save(c, "story5_countdown", (1520, 200))
+lines(c, 700, [("Шот қалай ашылды?", F_BIG, INK), ("Жалғасы — Reels-те", F_H1, "grad")], gap=10)
+c.convert("RGB").save(os.path.join(OUT, "_slate.png"))
 print("ok")
