@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Render the "9 months closed account" Instagram Reel (1080x1920, 30 fps).
 
-Usage:  python3 render.py SRC_DIR OUT_MP4
-SRC_DIR must contain: vid1.mp4 vid2.mp4 shot_wa1.jpg shot2.jpg shot_wa2.jpg voice.m4a
-Optional: logo.png (replaces the typographic wordmark), accountant.mp4 (used in
-the "work" scenes I-L instead of the animated graphic cards).
+Usage:  python3 render.py SRC_DIR OUT_MP4 [--stills]
+SRC_DIR must contain: vid1.mp4 vid2.mp4 shot_wa1.jpg shot2.jpg shot_wa2.jpg voice.m4a work.mp4
+Optional: logo.png (replaces the typographic wordmark).
 """
 import math, os, subprocess, sys
 import numpy as np
@@ -12,17 +11,30 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 W, H, FPS = 1080, 1920, 30
-TEMPO = 1.06
-# voiceover pauses trimmed (original seconds): [34.20, 34.75] and [40.55, 41.00]
-CUTS = [(34.20, 34.75), (40.55, 41.00)]
+TEMPO = 1.10  # voiceover speed-up (pitch preserved)
 
-def vmap(t):
-    """original voiceover time -> reel time"""
-    c = 0.0
-    for a, b in CUTS:
-        if t >= b: c += b - a
-        elif t > a: c += t - a
-    return (t - c) / TEMPO
+# Edit decision list: (source, in, out) in original seconds. "vo" = voice memo, "cl" = client's
+# voice note (audio of vid2.mp4). Long pauses in the voice memo are cut out; the client clip is
+# inserted right after "Бізде видеожазбасы бар".
+PIECES = [("vo", 0.00, 0.30), ("vo", 0.50, 21.45), ("cl", 7.42, 14.95),
+          ("vo", 21.85, 26.62), ("vo", 26.82, 30.18), ("vo", 30.38, 33.96),
+          ("vo", 34.77, 40.03), ("vo", 41.11, 45.03), ("vo", 45.48, 59.50)]
+RATE = {"vo": TEMPO, "cl": 1.0}
+_OUT0 = []
+_acc = 0.0
+for _src, _a, _b in PIECES:
+    _OUT0.append(_acc); _acc += (_b - _a) / RATE[_src]
+AUDIO_LEN = _acc
+
+def omap(src, t):
+    """original time in a source -> reel time (a time inside a cut snaps to the next kept piece)."""
+    for (sr, a, b), o in zip(PIECES, _OUT0):
+        if sr != src: continue
+        if t < a: return o
+        if t <= b: return o + (t - a) / RATE[sr]
+    return AUDIO_LEN
+def vmap(t): return omap("vo", t)
+def cmap(t): return omap("cl", t)
 
 FONT = "/usr/share/fonts/opentype/inter/"
 def font(name, size): return ImageFont.truetype(FONT + name, size)
@@ -176,7 +188,7 @@ def load_clip(path, start, dur, rate=1.0, blur_box=None):
 # ---------------------------------------------------------------- fonts
 F_HUGE = font("InterDisplay-ExtraBold.otf", 300)
 F_BIG = font("InterDisplay-ExtraBold.otf", 124)
-F_BIG2 = font("InterDisplay-ExtraBold.otf", 88)
+F_BIG2 = font("InterDisplay-ExtraBold.otf", 80)
 F_H1 = font("InterDisplay-Bold.otf", 74)
 F_H2 = font("Inter-SemiBold.otf", 52)
 F_SM = font("Inter-Medium.otf", 38)
@@ -281,8 +293,9 @@ class VideoCard(Scene):
         z = self.z0 + (self.z1 - self.z0) * e
         fx = self.f0[0] + (self.f1[0] - self.f0[0]) * e; fy = self.f0[1] + (self.f1[1] - self.f0[1]) * e
         card = window(fr, CARD_W, self.card_h, z, fx, fy)
-        place_card(c, card, W / 2, CARD_CY - (CARD_H - self.card_h) / 2, sat=self.sat)
-        draw_caps(c, self.cache["caps"], t, CARD_CY + self.card_h / 2 - (CARD_H - self.card_h) / 2 + 40)
+        cy = 330 + self.card_h / 2
+        place_card(c, card, W / 2, cy, sat=self.sat)
+        draw_caps(c, self.cache["caps"], t, cy + self.card_h / 2 + 34)
 
 def draw_caps(c, caps, t, top):
     y = top
@@ -311,10 +324,9 @@ class ShotCard(Scene):
 class Route(Scene):
     """sent from office to office: 4 chips around a loop with a travelling dot."""
     warm = 0.0
-    NODES = ["Салық басқармасы", "Медициналық\nсақтандыру", "ХҚКО (ЦОН)", "БЖЗҚ (ЕНПФ)"]
+    NODES = ["Салық басқармасы", "Медстрах", "ЦОН", "ЕНПФ"]
     def prepare(self):
-        self.cache = dict(caps=[(caption([("Бірінен-біріне жіберді", "h1", INK)]), 1.2),
-                                (caption([("Нақты жауап — жоқ", "h2", ACCENT)]), 2.4)])
+        self.cache = dict(caps=[(caption([("Нақты жауап — жоқ", "h1", ACCENT)]), 2.0)])
     def draw(self, c, t):
         d = ImageDraw.Draw(c)
         cx, cy, rx, ry = W / 2, 800, 320, 360
@@ -374,7 +386,7 @@ class Work(Scene):
             top = 300 + ch + 50
         else:
             self.draw_icon(c, t)
-            top = 980 if not self.checks else 560
+            top = 1000 if not self.checks else 560
         if self.checks and not HAS_ACC:
             draw_caps(c, k["heads"], t, 470)
             # soft panel behind the checklist
@@ -419,9 +431,9 @@ class Work(Scene):
 class Finale(ShotCard):
     """thanks screenshot + big logo end card."""
     def draw(self, c, t):
-        if t < self.dur - 1.6:
+        if t < self.dur - 1.3:
             super().draw(c, t); return
-        tt = t - (self.dur - 1.6)
+        tt = t - (self.dur - 1.3)
         if tt < .35:  # fade old content out
             super().draw(c, t)
             veil = Image.new("RGBA", c.size, (253, 251, 255, int(255 * ease(tt / .35)))); c.alpha_composite(veil)
@@ -429,42 +441,176 @@ class Finale(ShotCard):
         paste_anim(c, LOGO_BIG, W / 2, 860, tt - .35, 0, .6, rise=20)
         paste_anim(c, text_layer([("Салық сұрағыңыз бар ма?", F_H2, INK, 0), ("Жазыңыз — көмектесемін", F_H2, ACCENT, 0)]), W / 2, 1160, tt - .35, .3)
 
+# ---------------------------------------------------------------- footage (streamed)
+class Stream:
+    """sequential frame reader for large footage (keeps only the current frame)."""
+    def __init__(self, path, start):
+        w, h = (int(x) for x in subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0",
+                "-show_entries", "stream=width,height", "-of", "csv=p=0", path]).decode().split(","))
+        self.w, self.h, self.i, self.cur = w, h, -1, None
+        self.p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(start), "-i", path, "-vf", f"fps={FPS}",
+                                   "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    def get(self, i):
+        while self.i < i:
+            buf = self.p.stdout.read(self.w * self.h * 3)
+            if len(buf) < self.w * self.h * 3: break
+            self.cur = Image.fromarray(np.frombuffer(buf, np.uint8).reshape(self.h, self.w, 3)); self.i += 1
+        return self.cur
+    def close(self): self.p.kill()
+
+BOTTOM_FADE = None
+def bottom_fade():
+    global BOTTOM_FADE
+    if BOTTOM_FADE is None:
+        a = np.zeros((H, W), np.float32); y = np.arange(H)
+        a[:] = np.clip((y - 1150) / 420, 0, 1)[:, None] ** 1.4 * 235
+        top = np.clip((330 - y) / 330, 0, 1)[:, None] ** 1.6 * 150
+        a = np.maximum(a, top)
+        im = Image.new("RGBA", (W, H), (253, 251, 255, 0)); im.putalpha(Image.fromarray(a.astype(np.uint8)))
+        BOTTOM_FADE = im
+    return BOTTOM_FADE
+
+class FullClip(Scene):
+    """full-screen workplace footage with slow push-in, light bottom fade for captions."""
+    def __init__(self, t0, t1, start, z0, z1, f0, f1, heads=(), checks=()):
+        super().__init__(t0, t1); self.start, self.z0, self.z1, self.f0, self.f1 = start, z0, z1, f0, f1
+        self.heads, self.checks = heads, checks
+    def prepare(self):
+        self.cache = dict(st=Stream(WORK, max(self.start - TR, 0)),
+                          heads=[(caption(l), d) for l, d in self.heads],
+                          checks=[(text_layer([(txt, F_CHK, INK, 0)], width=700, align="left"), d) for txt, d in self.checks])
+    def release(self):
+        if self.cache: self.cache["st"].close()
+        self.cache = None
+    def frame(self, t):
+        k = self.cache
+        i = int(round((t + min(TR, self.start)) * FPS))
+        fr = k["st"].get(max(i, 0))
+        e = ease(t / self.dur)
+        z = self.z0 + (self.z1 - self.z0) * e
+        fx = self.f0[0] + (self.f1[0] - self.f0[0]) * e; fy = self.f0[1] + (self.f1[1] - self.f0[1]) * e
+        c = window(fr, W, H, z, fx, fy).convert("RGBA")
+        c.alpha_composite(bottom_fade())
+        y = 1300
+        if k["heads"]:
+            draw_caps(c, k["heads"], t, y)
+        if k["checks"]:
+            pan = Image.new("RGBA", (860, 230), (0, 0, 0, 0))
+            ImageDraw.Draw(pan).rounded_rectangle((0, 0, 859, 229), 40, fill=(255, 255, 255, 230))
+            paste_anim(c, pan, W / 2, 1390, t, 0, .4, rise=20)
+            yy = 1300
+            for lay, dl in k["checks"]:
+                draw_check(c, 220, yy + 42, 42, (t - dl) / .5)
+                paste_anim(c, lay, 300 + lay.width / 2, yy + 36, t, dl + .1, rise=0)
+                yy += 105
+        return c
+
+WORK = os.path.join(SRC, "work.mp4")
+
+# ---------------------------------------------------------------- subtitles
+# (source, original start time, text). Each line shows until the next line starts (or its piece ends).
+SUB_SRC = [
+    ("vo", 0.00, "Бүгін мен тоғыз ай бойы"),
+    ("vo", 4.04, "банктегі есепшоты жабық тұрған"),
+    ("vo", 6.44, "клиенттің кейсімен бөліскім келеді."),
+    ("vo", 8.90, "Клиенттің шоты"),
+    ("vo", 10.50, "март айында жабылған —"),
+    ("vo", 11.80, "наурыз айында."),
+    ("vo", 12.48, "Содан бері есепшоты жабық."),
+    ("vo", 15.24, "Қайда бармады дейсіз —"),
+    ("vo", 16.38, "барлық жерге барған."),
+    ("vo", 18.46, "Бізде видеожазбасы бар."),
+    ("cl", 7.42, "«Налогқа барсам — медстрахқа бар,"),
+    ("cl", 9.38, "ақшаларың көрінбей тұр,"),
+    ("cl", 10.40, "ЦОН-ға бар, ЕНПФ-ке бар» дейді."),
+    ("cl", 12.96, "Мен оларға да бардым:"),
+    ("cl", 13.92, "ЦОН-ға бардым, ЕНПФ-ке бардым…"),
+    ("vo", 22.06, "Барлық жер бірін-біріне сілтейді,"),
+    ("vo", 24.32, "ешкім нақты жауап айта алмайды."),
+    ("vo", 27.00, "Сонымен клиент ақыры"),
+    ("vo", 28.58, "жаз айынан бері"),
+    ("vo", 30.98, "не істерін білмей қойған."),
+    ("vo", 33.18, "Шот — жабық."),
+    ("vo", 35.34, "Бұл жерде онша"),
+    ("vo", 37.14, "үлкен проблема да емес."),
+    ("vo", 41.22, "Мәселе бұл жерде"),
+    ("vo", 42.64, "тек қана салықтық есептілікте."),
+    ("vo", 46.26, "Біршама уақыт отырып,"),
+    ("vo", 47.96, "барлығын зерттеп,"),
+    ("vo", 49.28, "қатенің қай жерде екенін түсіндім"),
+    ("vo", 51.86, "де, барлығын жөндеп бердім."),
+    ("vo", 52.98, "Есесіне бүгін таңертең"),
+    ("vo", 55.16, "клиенттің банктегі шоты ашылды."),
+    ("vo", 57.38, "Клиент те риза, мен де ризамын."),
+]
+F_SUB = font("Inter-SemiBold.otf", 46)
+F_SUBL = font("Inter-Bold.otf", 26)
+SUBS = []
+for k, (src, t, txt) in enumerate(SUB_SRC):
+    t0 = omap(src, t)
+    if k + 1 < len(SUB_SRC):
+        t1 = omap(*SUB_SRC[k + 1][:2])
+        if SUB_SRC[k + 1][0] != src:  # line ends where its own piece ends
+            t1 = min(t1, next(o + (b - a) / RATE[sr] for (sr, a, b), o in zip(PIECES, _OUT0) if sr == src and a <= t <= b))
+    else:
+        t1 = AUDIO_LEN
+    SUBS.append((t0, t1, txt, src))
+
+_sub_cache = {}
+def sub_layer(txt, src):
+    if (txt, src) in _sub_cache: return _sub_cache[(txt, src)]
+    col = INK if src == "vo" else (150, 60, 130)
+    tw = F_SUB.getlength(txt)
+    lab = "КЛИЕНТ" if src == "cl" else None
+    pw, ph = int(tw + 64), 84 + (34 if lab else 0)
+    im = Image.new("RGBA", (pw, ph), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, pw - 1, ph - 1), 30, fill=(255, 255, 255, 236) if src == "vo" else (255, 244, 251, 240),
+                        outline=(GRAD[2] + (150,)) if src == "cl" else (225, 220, 238, 255), width=2)
+    y = 14
+    if lab:
+        d.text((pw / 2, y + 12), lab, font=F_SUBL, fill=GRAD[2] + (255,), anchor="mm"); y += 34
+    d.text((32, y + 4), txt, font=F_SUB, fill=col + (255,))
+    _sub_cache[(txt, src)] = im
+    return im
+
+def overlay_subs(f, t):
+    for t0, t1, txt, src in SUBS:
+        if t0 - .05 <= t < t1:
+            lay = sub_layer(txt, src)
+            p = ease_out((t - t0 + .05) / .18); q = 1 - ease((t - (t1 - .12)) / .12)
+            a = np.array(lay); a[..., 3] = (a[..., 3] * min(p, q)).astype(np.uint8)
+            f.alpha_composite(Image.fromarray(a), (int(W / 2 - lay.width / 2), int(1660 - lay.height + 10 * (1 - p))))
+    return f
+
 # ---------------------------------------------------------------- timeline
-B = [0.0, 4.0, 8.4, 12.3, 16.2, 21.4, 26.0, 30.8, 35.2, 41.0, 45.6, 49.7, 52.8, 56.9]
-T = [vmap(x) for x in B]
-VOICE_END = vmap(59.904)
-TOTAL = VOICE_END + 0.45
-T.append(TOTAL)
+TOTAL = AUDIO_LEN + 1.30
+o, c_ = vmap, cmap
 g = "grad"
+CL_IN, CL_SPLIT = cmap(7.42), cmap(10.40)
 SC = [
-    Hook(T[0], T[1]),
-    VideoCard(T[1], T[2], V1, 1.0, 1.0, 1.0, 1.05, (295, 260), (295, 330),
-              [([("Бір клиенттің", "h1", INK), ("нақты оқиғасы", "h1", INK)], .3)], warm=.5),
-    ShotCard(T[2], T[3], SHOT_MAR,
-             [([("Наурыз, 2026", "big", g)], .35), ([("банк шоты жабылды", "h2", INK)], .75)], warm=.5),
-    VideoCard(T[3], T[4], V1, 8.0, 1.0, 1.0, 1.08, (295, 420), (295, 560),
-              [([("Содан бері — шот жабық", "h1", INK)], .3), ([("Жалға беру бизнесі · табыс тоқтады", "sm", MUTED)], .8)],
-              warm=0.0, sat=.85),
-    VideoCard(T[4], T[5], V2, 0.5, 1.0, 1.0, 1.12, (295, 330), (295, 360),
-              [([("Барлық жерге барды", "h1", INK)], .3), ([("бәрі видеоға жазылған", "h2", ACCENT)], .9)],
-              warm=0.0, blur=V2_BLUR, card_h=900),
-    Route(T[5], T[6]),
-    VideoCard(T[6], T[7], V2, 6.0, 1.0, 1.0, 1.3, (295, 330), (245, 80),
-              [([("125 543 ₸", "big", g)], .9), ([("«қарыз» деп арест", "h2", INK)], 1.3)],
-              warm=0.0, blur=V2_BLUR, card_h=900),
-    VideoCard(T[7], T[8], V1, 15.5, .6, 1.0, 1.1, (295, 600), (280, 700),
-              [([("Не істерін білмей,", "h1", INK)], .3), ([("үмітін үзді", "h1", MUTED)], .8)],
-              warm=0.0, sat=.35),
-    Work(T[8], T[9], [([("Бірақ бұл —", "h1", INK)], .4), ([("үлкен проблема емес", "big2", g)], 1.1)], icon="spark", acc_start=0),
-    Work(T[9], T[10], [([("Мәселе тек", "h1", INK)], .3), ([("салық есептілігінде", "big2", g)], .8)], icon="doc", acc_start=5),
-    Work(T[10], T[11], [([("Отырып, бәрін зерттедім", "h1", INK)], .2)],
-         checks=[("Есептілікті тексердім", .8), ("Қатені таптым", 2.0)], acc_start=10),
-    Work(T[11], T[12], [([("Қай жерде екенін түсіндім", "h1", INK)], .2)],
-         checks=[("Бәрін түзеттім", .6), ("Тапсырдым", 1.5)], acc_start=14),
-    ShotCard(T[12], T[13], SHOT_OPEN,
+    Hook(0.0, o(4.04)),
+    FullClip(o(4.04), o(8.90), 0.3, 1.0, 1.08, (540, 900), (520, 880)),
+    ShotCard(o(8.90), o(12.48), SHOT_MAR, [([("Наурыз, 2026", "big", g)], .35)], warm=.5, cy=860),
+    VideoCard(o(12.48), o(15.24), V1, 8.0, 1.0, 1.0, 1.06, (295, 420), (295, 520), [], warm=0.0, sat=.85, card_h=1120),
+    VideoCard(o(15.24), CL_IN, V1, 12.5, .8, 1.05, 1.12, (295, 600), (295, 700), [], warm=0.0, sat=.85, card_h=1120),
+    VideoCard(CL_IN, CL_SPLIT, V2, 7.42 - .2, 1.0, 1.0, 1.05, (295, 330), (295, 340),
+              [([("Клиенттің дауыстық хабарламасы", "sm", ACCENT)], .1)], warm=0.0, blur=V2_BLUR, card_h=1000),
+    VideoCard(CL_SPLIT, o(22.06), V2, 10.40 - .2, 1.0, 1.18, 1.25, (270, 240), (265, 250),
+              [([("Клиенттің дауыстық хабарламасы", "sm", ACCENT)], .0)], warm=0.0, blur=V2_BLUR, card_h=1000),
+    Route(o(22.06), o(26.82)),
+    VideoCard(o(26.82), o(30.38), V2, 1.0, 1.0, 1.15, 1.3, (260, 120), (245, 80),
+              [([("125 543 ₸", "big", g)], .4), ([("«қарыз» деп Kaspi Pay мен депозит арестте", "sm", INK)], .8)],
+              warm=0.0, blur=V2_BLUR, card_h=860),
+    VideoCard(o(30.38), o(34.77), V1, 15.5, .6, 1.0, 1.1, (295, 600), (280, 700), [], warm=0.0, sat=.35, card_h=1120),
+    FullClip(o(34.77), o(41.11), 4.6, 1.15, 1.35, (540, 960), (470, 900),
+             heads=[([("Бірақ бұл —", "h1", INK)], .5), ([("үлкен проблема емес", "big2", g)], 1.2)]),
+    Work(o(41.11), o(45.48), [([("Мәселе тек", "h1", INK)], .3), ([("салықтық есептілікте", "big2", g)], .8)], icon="doc"),
+    FullClip(o(45.48), o(49.28), 10.4, 1.75, 1.85, (640, 1010), (610, 990)),
+    FullClip(o(49.28), o(52.98), 13.4, 1.45, 1.5, (470, 900), (450, 890),
+             checks=[("Қатені таптым", .6), ("Бәрін жөндедім", 2.0)]),
+    ShotCard(o(52.98), o(57.38), SHOT_OPEN,
              [([("Бүгін таңертең", "h1", INK)], .9), ([("ШОТ АШЫЛДЫ", "big", g)], 1.3)], warm=1.0, cy=720, z1=1.06),
-    Finale(T[13], T[14], SHOT_THANKS,
-           [([("Клиент те разы,", "h1", INK)], .3), ([("мен де разымын", "h1", g)], .7)], warm=1.0, cy=760),
+    Finale(o(57.38), TOTAL, SHOT_THANKS, [], warm=1.0, cy=820),
 ]
 TR = 0.4  # transition length
 
@@ -492,7 +638,7 @@ def compose(t):
     return render_at(i, t)
 
 def overlay_logo(f, t):
-    end_fade = 1 - ease((t - (TOTAL - 1.6)) / .35)
+    end_fade = 1 - ease((t - (TOTAL - 1.3)) / .35)
     a = np.array(LOGO); a[..., 3] = (a[..., 3] * ease(t / .4 + .2) * end_fade).astype(np.uint8)
     f.alpha_composite(Image.fromarray(a), (int(W / 2 - LOGO.width / 2), 120))
     return f
@@ -501,15 +647,23 @@ def main():
     nframes = int(round(TOTAL * FPS))
     print(f"total {TOTAL:.2f}s, {nframes} frames; scenes:",
           " ".join(f"{s.t0:.2f}" for s in SC), flush=True)
-    voice = os.path.join(SRC, "voice.m4a")
-    af = (f"[1:a]atrim=0:{CUTS[0][0]},asetpts=N/SR/TB[a];[1:a]atrim={CUTS[0][1]}:{CUTS[1][0]},asetpts=N/SR/TB[b];"
-          f"[1:a]atrim={CUTS[1][1]},asetpts=N/SR/TB[c];[a][b][c]concat=n=3:v=0:a=1,atempo={TEMPO},"
-          f"highpass=f=70,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=180,"
-          f"loudnorm=I=-14:TP=-1.5:LRA=9,afade=t=out:st={VOICE_END - .25:.2f}:d=0.6,apad[aout]")
+    voice, client = os.path.join(SRC, "voice.m4a"), os.path.join(SRC, "vid2.mp4")
+    parts, labels = [], []
+    for k, (src, a, b) in enumerate(PIECES):
+        inp = 1 if src == "vo" else 2
+        chain = f"[{inp}:a]atrim={a}:{b},asetpts=N/SR/TB,aresample=48000,aformat=channel_layouts=stereo"
+        if src == "vo":
+            chain += f",atempo={TEMPO},highpass=f=70"
+        else:
+            chain += ",highpass=f=120,lowpass=f=9000,volume=4dB"
+        chain += f",afade=t=in:d=0.03,afade=t=out:st={(b - a) / RATE[src] - 0.04:.3f}:d=0.04[p{k}]"
+        parts.append(chain); labels.append(f"[p{k}]")
+    af = (";".join(parts) + ";" + "".join(labels) + f"concat=n={len(PIECES)}:v=0:a=1,"
+          "acompressor=threshold=-22dB:ratio=2.5:attack=8:release=180,loudnorm=I=-14:TP=-1.5:LRA=9,apad[aout]")
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                           "-r", str(FPS), "-i", "-", "-i", voice, "-filter_complex", af, "-map", "0:v", "-map", "[aout]",
+                           "-r", str(FPS), "-i", "-", "-i", voice, "-i", client, "-filter_complex", af, "-map", "0:v", "-map", "[aout]",
                            "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-profile:v", "high",
-                           "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", OUT],
+                           "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{TOTAL:.3f}", "-movflags", "+faststart", OUT],
                           stdin=subprocess.PIPE)
     for n in range(nframes):
         t = n / FPS
@@ -517,7 +671,7 @@ def main():
             live = s.t0 - TR - .1 <= t <= s.t1 + TR
             if live and s.cache is None: s.prepare()
             elif not live and s.cache is not None: s.release()
-        f = overlay_logo(compose(t), t)
+        f = overlay_subs(overlay_logo(compose(t), t), t)
         ff.stdin.write(f.convert("RGB").tobytes())
         if n % 150 == 0: print(f"  frame {n}/{nframes}", flush=True)
     ff.stdin.close(); ff.wait()
@@ -527,8 +681,8 @@ if __name__ == "__main__":
         for s in SC: s.prepare()
         os.makedirs(OUT, exist_ok=True)
         for k, s in enumerate(SC):
-            for frac in (.85,):
+            for frac in (.5, .9):
                 t = s.t0 + s.dur * frac
-                overlay_logo(compose(t), t).convert("RGB").save(f"{OUT}/s{k:02d}.jpg", quality=85)
+                overlay_subs(overlay_logo(compose(t), t), t).convert("RGB").save(f"{OUT}/s{k:02d}_{int(frac*10)}.jpg", quality=85)
     else:
         main()
