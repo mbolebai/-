@@ -45,20 +45,23 @@ body{font-family:Inter,sans-serif;color:#262238;
 .row.e{background:linear-gradient(90deg,#fcebf4,#f8f0fb)}
 .row.r{background:linear-gradient(90deg,#e4f5ef,#eef4fb)}
 .row .lab{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-.row .code{font-size:52px;font-weight:900}
+.row .code{font-size:48px;font-weight:900}
+.row .ru{font-size:24px;font-weight:800;padding:5px 14px;border-radius:12px;background:rgba(255,255,255,.75);color:#5b5175;position:relative;top:-6px}
+.row .full{font-size:23px;font-weight:600;color:#7a7192;margin-top:2px}
 .row.e .code{color:#b0548f}.row.r .code{color:#2f8a78}
 .row .who{font-size:33px;font-weight:600;color:#4b4363}
 .calc{margin-top:16px;font-size:58px;font-weight:800;letter-spacing:-.5px;display:flex;align-items:baseline;gap:16px;white-space:nowrap;min-height:64px}
 .calc .res{font-weight:900;font-size:68px}
 .row.e .res{color:#b0548f}.row.r .res{color:#2f8a78}
-.badge{position:absolute;right:24px;top:26px;font-size:27px;font-weight:800;border-radius:999px;padding:8px 18px;color:#fff}
+.badge{display:none !important;vertical-align:middle;margin-left:12px;font-size:27px;font-weight:800;border-radius:999px;padding:8px 18px;color:#fff}
 .row.e .badge{background:#c06aae}.row.r .badge{background:#3d9e8a}
 #cardC{padding:0;background:none;box-shadow:none;border:none;display:flex;gap:20px}
 .side{flex:1;border-radius:38px;padding:34px 24px;background:rgba(255,255,255,.86);box-shadow:0 16px 44px rgba(102,80,180,.14);text-align:center}
 .side .ic{width:96px;height:96px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center}
 .side h3{font-size:34px;font-weight:900;letter-spacing:1px}
 .side .pc{font-size:96px;font-weight:900;line-height:1.05;margin-top:4px}
-.side .tx{font-size:30px;font-weight:600;color:#4b4363;margin-top:4px;line-height:1.25}
+.side .tx b{font-weight:800;color:#262238}
+.side .tx{font-size:28px;font-weight:600;color:#4b4363;margin-top:4px;line-height:1.25}
 .side.e{border:3px solid #ecb3d6}.side.e .pc,.side.e h3{color:#b0548f}.side.e .ic{background:#fbe8f3}
 .side.r{border:3px solid #a8dccd}.side.r .pc,.side.r h3{color:#2f8a78}.side.r .ic{background:#e2f4ee}
 #vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:#262238;color:#fff;font-weight:900;font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(38,34,56,.3)}
@@ -90,15 +93,15 @@ body{font-family:Inter,sans-serif;color:#262238;
    <svg width="44" height="44" viewBox="0 0 44 44"><path d="M22 4 L37 10 V22 C37 31 30 37 22 40 C14 37 7 31 7 22 V10 Z" fill="#7b6cc8"/><path d="M19 14h6v6h6v6h-6v6h-6v-6h-6v-6h6z" fill="#fff"/></svg>
    Медициналық сақтандыру</h2><span class="mini">2 бөлек төлем</span></div>
   <div class="row e" id="rowE">
-   <span class="badge" id="bE">−2% жалақыдан</span>
-   <div class="lab"><span class="code">ВОСМС</span></div>
-   <div class="who">қызметкер жалақысынан ұсталады</div>
+   <div class="lab"><span class="code">МӘМС жарнасы</span><span class="ru">ВОСМС</span></div>
+   <div class="full">міндетті әлеуметтік медициналық сақтандыру жарнасы</div>
+   <div class="who">қызметкер жалақысынан ұсталады<span class="badge" id="bE">−2% жалақыдан</span></div>
    <div class="calc"><span id="cE1">110 000</span><span id="cE2">× 2%</span><span id="cE3">=</span><span class="res" id="cE4">2 200 ₸</span></div>
   </div>
   <div class="row r" id="rowR">
-   <span class="badge" id="bR">+3% жұмыс беруші</span>
-   <div class="lab"><span class="code">ОСМС</span></div>
-   <div class="who">жұмыс беруші өз есебінен төлейді</div>
+   <div class="lab"><span class="code">МӘМС аударымдары</span><span class="ru">ООСМС</span></div>
+   <div class="full">міндетті әлеуметтік медициналық сақтандыру аударымдары</div>
+   <div class="who">жұмыс беруші өз есебінен төлейді<span class="badge" id="bR">+3% жұмыс беруші</span></div>
    <div class="calc"><span id="cR1">110 000</span><span id="cR2">× 3%</span><span id="cR3">=</span><span class="res" id="cR4">3 300 ₸</span></div>
   </div>
  </div>
@@ -106,11 +109,11 @@ body{font-family:Inter,sans-serif;color:#262238;
  <div id="cardC" class="abs">
   <div class="side e" id="sE">
    <div class="ic"><svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="14" r="8" fill="#c06aae"/><path d="M6 38c0-9 7-14 15-14s15 5 15 14z" fill="#c06aae"/></svg></div>
-   <h3>ҚЫЗМЕТКЕР</h3><div class="pc">2%</div><div class="tx">ВОСМС жалақысынан<br>ұсталады</div>
+   <h3>ҚЫЗМЕТКЕР</h3><div class="pc">2%</div><div class="tx"><b>МӘМС жарнасы</b><br>жалақысынан ұсталады</div>
   </div>
   <div class="side r" id="sR">
    <div class="ic"><svg width="42" height="42" viewBox="0 0 42 42"><rect x="6" y="14" width="30" height="22" rx="5" fill="#3d9e8a"/><path d="M15 14v-4a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v4" stroke="#3d9e8a" stroke-width="3.5" fill="none"/><rect x="6" y="22" width="30" height="3" fill="#e2f4ee"/></svg></div>
-   <h3>ЖҰМЫС БЕРУШІ</h3><div class="pc">3%</div><div class="tx">ОСМС өз есебінен<br>төлейді</div>
+   <h3>ЖҰМЫС БЕРУШІ</h3><div class="pc">3%</div><div class="tx"><b>МӘМС аударымдары</b><br>өз есебінен төлейді</div>
   </div>
   <div id="vs">VS</div>
  </div>
