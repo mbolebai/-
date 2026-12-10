@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"GV";src:url(GreatVibes.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:Inter,sans-serif;color:#262238;
+ background:linear-gradient(165deg,#f3eefc 0%,#f8f5fd 40%,#eef8f4 100%);position:relative}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+#g1{width:720px;height:720px;left:-260px;top:-160px;background:#cdbdf5}
+#g2{width:760px;height:760px;right:-300px;bottom:-200px;background:#bfeadb}
+#g3{width:520px;height:520px;right:-180px;top:640px;background:#f6cde6;opacity:.35}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+/* logo */
+#logoband{position:absolute;left:0;top:0;width:1080px;height:310px;z-index:10;
+ background:linear-gradient(#f4effc 0%,#f4effcf5 70%,#f4effc00 100%)}
+#logo{position:absolute;left:50%;top:58px;transform:translateX(-50%);text-align:center;z-index:11;width:560px}
+#logo .script{font-family:GV;font-size:92px;line-height:1;white-space:nowrap;
+ background:linear-gradient(90deg,#4f9fb8,#7b6cc8 50%,#c06aae);-webkit-background-clip:text;color:transparent;padding:0 14px}
+#logo .tag{margin-top:8px;font-weight:700;font-size:24px;letter-spacing:5px;color:#5b5175;display:flex;align-items:center;justify-content:center;gap:10px}
+.gtext{background:linear-gradient(90deg,#4f9fb8,#7b6cc8 50%,#c06aae);-webkit-background-clip:text;color:transparent}
+/* blocks */
+.abs{position:absolute;left:60px;width:960px}
+.card{background:rgba(255,255,255,.82);border-radius:40px;padding:34px 40px;
+ box-shadow:0 18px 50px rgba(102,80,180,.13),0 2px 6px rgba(102,80,180,.06);border:2px solid rgba(255,255,255,.9);transition:none}
+.card.on{border-color:#a99be6;box-shadow:0 22px 60px rgba(102,80,180,.24),0 0 0 6px rgba(123,108,200,.12)}
+#title{top:330px;text-align:center}
+#title h1{font-weight:900;font-size:86px;line-height:1.04;letter-spacing:-1px}
+#title .sub{margin-top:26px;font-size:38px;font-weight:600;color:#5b5175}
+.pill{display:inline-flex;align-items:center;gap:12px;border-radius:999px;padding:12px 28px;font-weight:800}
+#etj{margin-top:22px;font-size:40px;padding:16px 36px;color:#fff;background:linear-gradient(90deg,#4f9fb8,#7b6cc8 50%,#c06aae);box-shadow:0 10px 28px rgba(123,108,200,.35)}
+#cardA{}
+.chips{display:flex;gap:14px;margin-bottom:22px}
+.chip{font-weight:800;font-size:38px;padding:12px 28px;border-radius:18px;background:#efeafc;color:#6650b4}
+.chip.mint{background:#e2f4ee;color:#2f8a78}
+.chip.rose{background:#fbe8f3;color:#b0548f}
+#cardA p{font-size:42px;font-weight:600;line-height:1.3}
+#cardA .base{margin-top:22px;font-size:38px;color:#5b5175;font-weight:600}
+#cardA .base b{color:#6650b4;font-weight:800}
+#cardB{padding:30px 34px}
+#cardB .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+#cardB .hd h2{font-size:42px;font-weight:800;display:flex;align-items:center;gap:14px}
+.mini{font-size:24px;font-weight:800;padding:8px 18px;border-radius:999px;background:#262238;color:#fff}
+.row{border-radius:30px;padding:28px 30px;margin-top:20px;position:relative}
+.row.e{background:linear-gradient(90deg,#fcebf4,#f8f0fb)}
+.row.r{background:linear-gradient(90deg,#e4f5ef,#eef4fb)}
+.row .lab{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.row .code{font-size:52px;font-weight:900}
+.row.e .code{color:#b0548f}.row.r .code{color:#2f8a78}
+.row .who{font-size:33px;font-weight:600;color:#4b4363}
+.calc{margin-top:16px;font-size:58px;font-weight:800;letter-spacing:-.5px;display:flex;align-items:baseline;gap:16px;white-space:nowrap;min-height:64px}
+.calc .res{font-weight:900;font-size:68px}
+.row.e .res{color:#b0548f}.row.r .res{color:#2f8a78}
+.badge{position:absolute;right:24px;top:26px;font-size:27px;font-weight:800;border-radius:999px;padding:8px 18px;color:#fff}
+.row.e .badge{background:#c06aae}.row.r .badge{background:#3d9e8a}
+#cardC{padding:0;background:none;box-shadow:none;border:none;display:flex;gap:20px}
+.side{flex:1;border-radius:38px;padding:34px 24px;background:rgba(255,255,255,.86);box-shadow:0 16px 44px rgba(102,80,180,.14);text-align:center}
+.side .ic{width:96px;height:96px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center}
+.side h3{font-size:34px;font-weight:900;letter-spacing:1px}
+.side .pc{font-size:96px;font-weight:900;line-height:1.05;margin-top:4px}
+.side .tx{font-size:30px;font-weight:600;color:#4b4363;margin-top:4px;line-height:1.25}
+.side.e{border:3px solid #ecb3d6}.side.e .pc,.side.e h3{color:#b0548f}.side.e .ic{background:#fbe8f3}
+.side.r{border:3px solid #a8dccd}.side.r .pc,.side.r h3{color:#2f8a78}.side.r .ic{background:#e2f4ee}
+#vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:#262238;color:#fff;font-weight:900;font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(38,34,56,.3)}
+#warn{position:absolute;left:50%;z-index:5;transform:translateX(-50%);white-space:nowrap;font-size:40px;padding:16px 34px;color:#fff;background:#e0567a;box-shadow:0 12px 30px rgba(224,86,122,.4)}
+#note{display:flex;align-items:center;gap:28px;padding:32px 34px}
+.cal{flex:0 0 130px;height:130px;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 6px 16px rgba(102,80,180,.18);text-align:center}
+.cal .top{height:34px;background:linear-gradient(90deg,#7b6cc8,#c06aae)}
+.cal .d{font-size:68px;font-weight:900;color:#6650b4;line-height:96px}
+#note p{font-size:39px;font-weight:700;line-height:1.25}
+#note p b{color:#6650b4}
+</style></head><body>
+<div class="glow" id="g1"></div><div class="glow" id="g2"></div><div class="glow" id="g3"></div>
+
+<div id="stage">
+ <div id="title" class="abs">
+  <h1><span id="t1">АЛ ЕГЕР ҚЫЗМЕТКЕР</span><br><span id="t2" class="gtext">БОЛСА ШЕ?</span></h1>
+  <div class="sub" id="sub">2027 жыл · Оңайлатылған декларация</div>
+  <div class="pill" id="etj">ЕТЖ — 110 000 ₸</div>
+ </div>
+
+ <div id="cardA" class="abs card">
+  <div class="chips"><span class="chip">ОПВ</span><span class="chip mint">СО</span><span class="chip rose">ОПВР</span></div>
+  <p>Зейнетақы мен әлеуметтік төлемдер — <b class="gtext">ИП-тің өзі үшін</b> қалай есептелсе, қызметкер үшін де солай</p>
+  <div class="base">Есептеу негізі: <b>110 000 ₸</b></div>
+ </div>
+
+ <div id="cardB" class="abs card">
+  <div class="hd"><h2>
+   <svg width="44" height="44" viewBox="0 0 44 44"><path d="M22 4 L37 10 V22 C37 31 30 37 22 40 C14 37 7 31 7 22 V10 Z" fill="#7b6cc8"/><path d="M19 14h6v6h6v6h-6v6h-6v-6h-6v-6h6z" fill="#fff"/></svg>
+   Медициналық сақтандыру</h2><span class="mini">2 бөлек төлем</span></div>
+  <div class="row e" id="rowE">
+   <span class="badge" id="bE">−2% жалақыдан</span>
+   <div class="lab"><span class="code">ВОСМС</span></div>
+   <div class="who">қызметкер жалақысынан ұсталады</div>
+   <div class="calc"><span id="cE1">110 000</span><span id="cE2">× 2%</span><span id="cE3">=</span><span class="res" id="cE4">2 200 ₸</span></div>
+  </div>
+  <div class="row r" id="rowR">
+   <span class="badge" id="bR">+3% жұмыс беруші</span>
+   <div class="lab"><span class="code">ОСМС</span></div>
+   <div class="who">жұмыс беруші өз есебінен төлейді</div>
+   <div class="calc"><span id="cR1">110 000</span><span id="cR2">× 3%</span><span id="cR3">=</span><span class="res" id="cR4">3 300 ₸</span></div>
+  </div>
+ </div>
+
+ <div id="cardC" class="abs">
+  <div class="side e" id="sE">
+   <div class="ic"><svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="14" r="8" fill="#c06aae"/><path d="M6 38c0-9 7-14 15-14s15 5 15 14z" fill="#c06aae"/></svg></div>
+   <h3>ҚЫЗМЕТКЕР</h3><div class="pc">2%</div><div class="tx">ВОСМС жалақысынан<br>ұсталады</div>
+  </div>
+  <div class="side r" id="sR">
+   <div class="ic"><svg width="42" height="42" viewBox="0 0 42 42"><rect x="6" y="14" width="30" height="22" rx="5" fill="#3d9e8a"/><path d="M15 14v-4a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v4" stroke="#3d9e8a" stroke-width="3.5" fill="none"/><rect x="6" y="22" width="30" height="3" fill="#e2f4ee"/></svg></div>
+   <h3>ЖҰМЫС БЕРУШІ</h3><div class="pc">3%</div><div class="tx">ОСМС өз есебінен<br>төлейді</div>
+  </div>
+  <div id="vs">VS</div>
+ </div>
+ <div class="pill" id="warn"><svg width="34" height="34" viewBox="0 0 34 34"><path d="M17 3 L32 30 H2 Z" fill="#fff"/><rect x="15.3" y="12" width="3.4" height="10" rx="1.5" fill="#e0567a"/><circle cx="17" cy="25.5" r="2" fill="#e0567a"/></svg>Шатастырмаңыздар!</div>
+
+ <div id="note" class="abs card">
+  <div class="cal"><div class="top"></div><div class="d">25</div></div>
+  <p>Төлемдер есепті айдан кейінгі <b>келесі айдың 25-іне дейін</b></p>
+ </div>
+</div>
+
+<div id="logoband"></div>
+<div id="logo">
+ <div class="script">Moldir Bolebay</div>
+ <div class="tag"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M4 22 L5.5 16 L17 4.5 a2.1 2.1 0 0 1 3 0 l1.5 1.5 a2.1 2.1 0 0 1 0 3 L10 20.5 Z" fill="none" stroke="#7b6cc8" stroke-width="2.2" stroke-linejoin="round"/><path d="M15 6.5 l4.5 4.5" stroke="#7b6cc8" stroke-width="2.2"/></svg>САЛЫҚ БОЙЫНША КЕҢЕСШІ</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=clamp(x);const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function show(el,t,t0,d=.6,dy=40,sc=false){const p=clamp((t-t0)/d);const e=sc?back(p):ease(p);
+ el.style.opacity=clamp(p*1.6);
+ el.style.transform=(el.dataset.base||'')+` translateY(${(1-e)*dy}px)`+(sc?` scale(${.7+.3*e})`:'');}
+const fmt=n=>Math.round(n).toLocaleString('en-US').replace(/,/g,' ');
+// camera keys: [time, focusY, scale]
+// layout: stack blocks with gaps, measured
+const G=56;let y=$('title').offsetTop+$('title').offsetHeight+G;
+for(const id of ['cardA','cardB']){$(id).style.top=y+'px';y+=$(id).offsetHeight+G}
+$('warn').style.top=(y+6)+'px';y+=$('warn').offsetHeight+36;$('cardC').style.top=y+'px';y+=$('cardC').offsetHeight+G;$('note').style.top=y+'px';
+const R=id=>{const e=$(id);let top=e.offsetTop;if(id.startsWith('row'))top+=$('cardB').offsetTop;return[top,top+e.offsetHeight]};
+const span=(a,b)=>(R(a)[0]+R(b)[1])/2;
+const cam=[[0,span('title','title'),1.08],[7.6,span('title','title'),1.08],[8.4,span('title','cardA'),1.0],[15.6,span('cardA','cardA'),1.06],
+ [16.3,span('cardB','cardB'),1.02],[23.4,span('cardB','cardB'),1.02],[24.0,span('rowE','rowE')+60,1.07],[27.7,span('rowE','rowE')+60,1.07],[28.3,span('rowR','rowR')-60,1.07],[31.8,span('rowR','rowR')-60,1.07],
+ [32.5,span('rowR','cardC'),1.02],[37.8,span('rowR','cardC'),1.02],[38.5,span('warn','cardC')-40,1.07],[40.5,span('warn','cardC')-40,1.07],[41.3,span('rowR','note'),1.0],[60,span('rowR','note'),1.0]];
+function camAt(t){for(let i=0;i<cam.length-1;i++){const[a,fa,sa]=cam[i],[b,fb,sb]=cam[i+1];if(t<=b){const k=ease((t-a)/(b-a));return[fa+(fb-fa)*k,sa+(sb-sa)*k]}}return cam[cam.length-1].slice(1)}
+function dim(el,t,on,off){// focus highlight window
+ const a=clamp((t-on)/.5)*(1-clamp((t-off)/.5));el.classList.toggle('on',a>.5);return a}
+window.render=function(t){
+ // camera with gentle drift
+ let[fy,s]=camAt(t);s*=1+0.006*Math.sin(t*0.9);
+ const cy=1050;$('stage').style.transform=`translate(${540-540*s}px,${cy-fy*s}px) scale(${s})`;
+ // title
+ show($('t1'),t,.2,.7,50);show($('t2'),t,.7,.7,50);show($('sub'),t,1.8,.6,30);
+ $('etj').style.display='inline-flex';show($('etj'),t,3.2,.7,0,true);
+ const ti=(t>7.6&&t<41)?.55:1;$('title').style.filter='';$('title').style.opacity=t<7.6?1:(t<41?1-.45*clamp((t-7.6)/.6):.55+.45*clamp((t-41)/.6));
+ // card A
+ show($('cardA'),t,8.4,.7,60);const chips=document.querySelectorAll('#cardA .chip');chips.forEach((c,i)=>show(c,t,9+.45*i,.5,0,true));
+ dim($('cardA'),t,8.4,16.0);
+ // card B
+ show($('cardB'),t,16.1,.7,60);show($('rowE'),t,17.3,.6,30);show($('rowR'),t,19.6,.6,30);
+ dim($('cardB'),t,16.1,32.2);
+ [['E',24.0,2200],['R',28.3,3300]].forEach(([k,t0,v])=>{
+  show($('c'+k+'1'),t,t0,.4,20);show($('c'+k+'2'),t,t0+.6,.4,20);show($('c'+k+'3'),t,t0+1.2,.3,0);
+  const r=$('c'+k+'4');show(r,t,t0+1.4,.4,0,true);r.textContent=fmt(v*ease((t-t0-1.4)/1.3))+' ₸';
+  const b=$('b'+k);show(b,t,t0+2.6,.5,0,true);
+  const row=$('row'+k);const hl=clamp((t-t0+.3)/.4)*(1-clamp((t-t0-3.8)/.5));
+  row.style.boxShadow=hl>0?`0 0 0 ${4*hl}px ${k=='E'?'#e8a5cd':'#93d3c1'}`:'none';
+ });
+ // fade non-active rows/cards
+ const fadeA=(t>16.1&&t<41)?1-.5*clamp((t-16.1)/.6):1, fadeB=(t>32.3&&t<41)?1-.45*clamp((t-32.3)/.6):1;
+ $('cardA').style.opacity=Math.min(+$('cardA').style.opacity,fadeA);
+ if(t>32.3)$('cardB').style.opacity=t<41?fadeB:.55+.45*clamp((t-41)/.6);
+ if(t>41)$('cardA').style.opacity=.55+.45*clamp((t-41)/.6);
+ // distinction
+ show($('sE'),t,32.4,.6,50,true);show($('sR'),t,33.6,.6,50,true);show($('vs'),t,34.6,.4,0,true);
+ $('vs').dataset.base='translate(-50%,-50%)';show($('vs'),t,34.6,.4,0,true);
+ // warning
+ $('warn').dataset.base='translateX(-50%)';show($('warn'),t,38.4,.5,0,true);
+ if(t>38.9&&t<40.4){const w=Math.sin((t-38.9)*28)*6*(1-(t-38.9)/1.5);$('warn').style.transform+=` rotate(${w*.4}deg)`;}
+ if(t>40.6)$('warn').style.opacity=1-clamp((t-40.6)/.5);
+ // bottom note
+ show($('note'),t,41.1,.8,60);dim($('note'),t,41.1,99);
+ const cal=document.querySelector('.cal');cal.style.transform=`scale(${1+.08*Math.max(0,Math.sin((t-42)*3))*clamp((t-42)/.3)*(1-clamp((t-46)/1))})`;
+ // logo intro
+ $('logo').style.opacity=clamp(t/.5+.2);
+};
+window.render(0);
+</script></body></html>
