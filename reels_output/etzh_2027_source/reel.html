@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:GV;src:url(greatvibes.woff2) format('woff2');}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fdfbff}
+body{font-family:Inter,sans-serif;color:#262238;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+#bg{position:absolute;inset:0;background:linear-gradient(165deg,#fbf9ff 0%,#f3eefb 45%,#eaf7f3 100%)}
+.glow{position:absolute;border-radius:50%;filter:blur(90px)}
+#g1{width:760px;height:760px;background:#cdeee4;left:-260px;top:-120px;opacity:.75}
+#g2{width:820px;height:820px;background:#ddd3f7;right:-300px;top:620px;opacity:.8}
+#g3{width:640px;height:640px;background:#f6d9ec;left:-160px;bottom:-200px;opacity:.55}
+#g4{width:520px;height:520px;background:#d4f0ea;right:-140px;bottom:-120px;opacity:.6}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+.abs{position:absolute}
+.card{position:absolute;left:90px;width:900px;background:rgba(255,255,255,.86);border:2px solid rgba(123,108,200,.14);border-radius:34px;box-shadow:0 12px 34px rgba(80,60,140,.08)}
+.grad{background:linear-gradient(90deg,#4f9fb8,#7b6cc8 55%,#c06aae);-webkit-background-clip:text;background-clip:text;color:transparent}
+#title{left:0;width:1080px;top:322px;height:64px;display:flex;justify-content:center}
+#titlePill{height:64px;padding:0 34px;border-radius:32px;background:#6650b4;color:#fff;font-weight:700;font-size:31px;display:flex;align-items:center;gap:14px;letter-spacing:.3px}
+#titlePill .dot{width:8px;height:8px;border-radius:50%;background:#bfe9df}
+#top{top:404px;height:170px;padding:26px 44px;display:flex;align-items:center;justify-content:space-between}
+#top .k{font-size:24px;font-weight:600;color:#7a7390;letter-spacing:1.2px;text-transform:uppercase}
+#top .v{font-size:68px;font-weight:800;letter-spacing:-1.5px;margin-top:4px;white-space:nowrap}
+#top .r{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.chip{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:24px;font-weight:700;font-size:26px;white-space:nowrap}
+.old{background:#f1eef8;color:#7a7390}
+.up{background:#e1f5ef;color:#2f8a78}
+.row{height:172px;padding:0 40px 0 44px;display:flex;align-items:center}
+.row .acc{position:absolute;left:0;top:30px;bottom:30px;width:8px;border-radius:0 6px 6px 0;background:linear-gradient(#4f9fb8,#7b6cc8,#c06aae)}
+.row .num{width:58px;height:58px;border-radius:50%;background:#efeafc;color:#6650b4;font-weight:800;font-size:28px;display:flex;align-items:center;justify-content:center;flex:none}
+.row .lab{margin-left:24px;flex:1;min-width:0}
+.row .lab b{font-size:42px;font-weight:800;letter-spacing:-.5px}
+.row .lab i{font-style:normal;font-size:28px;font-weight:600;color:#9a93b0;margin-left:8px}
+.row .lab small{display:block;font-size:22px;color:#7a7390;margin-top:6px;font-weight:500}
+.rate{height:50px;padding:0 18px;border-radius:25px;background:#f1eef8;color:#6650b4;font-weight:800;font-size:28px;display:flex;align-items:center;margin-right:26px;white-space:nowrap}
+.amt{display:flex;flex-direction:column;align-items:flex-end;gap:8px;width:220px}
+.amt .a{font-size:44px;font-weight:800;letter-spacing:-1px;white-space:nowrap}
+.amt .chip{height:40px;font-size:23px;padding:0 16px}
+#sum{top:1356px;height:140px;border:none;background:linear-gradient(100deg,#4f9fb8,#7b6cc8 55%,#c06aae);display:flex;align-items:center;justify-content:space-between;padding:0 40px 0 48px;color:#fff;box-shadow:0 18px 40px rgba(102,80,180,.28)}
+#sum .k{font-size:26px;font-weight:700;letter-spacing:2px;opacity:.9}
+#sum .v{font-size:66px;font-weight:800;letter-spacing:-1.5px;white-space:nowrap}
+#sum .r{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+#sum .chip{background:rgba(255,255,255,.95);color:#2f8a78;height:56px;font-size:32px;padding:0 22px}
+#sum small{font-size:20px;opacity:.9;font-weight:600}
+#note{top:1516px;height:92px;display:flex;align-items:center;padding:0 30px;gap:20px;font-size:27px;font-weight:600;line-height:1.25}
+#note .ic{flex:none;width:54px;height:54px;border-radius:16px;background:#efeafc;display:flex;align-items:center;justify-content:center}
+#note u{text-decoration:none;position:relative;color:#6650b4;font-weight:800;white-space:nowrap}
+#note u::after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:6px;border-radius:3px;background:linear-gradient(90deg,#4f9fb8,#c06aae);transform-origin:0 50%;transform:scaleX(var(--ul,0))}
+/* overlay */
+#logoBand{position:absolute;left:0;top:0;width:1080px;height:330px;background:linear-gradient(#fbf9ff 0%,#fbf9ff 68%,rgba(251,249,255,0) 100%)}
+#logo{position:absolute;left:0;width:1080px;top:104px;text-align:center}
+#logo .s{font-family:GV;font-size:104px;line-height:1;display:inline-flex;align-items:center;gap:6px;padding:0 10px}
+#logo .t{font-size:24px;font-weight:600;letter-spacing:7px;color:#6650b4;margin-top:8px}
+.panel{position:absolute;left:90px;width:900px;top:730px;background:rgba(255,255,255,.97);border-radius:40px;box-shadow:0 24px 60px rgba(80,60,140,.16),0 0 0 2px rgba(123,108,200,.12);padding:40px 44px;opacity:0}
+.ph{font-size:24px;font-weight:700;letter-spacing:2px;color:#6650b4;text-transform:uppercase;display:flex;align-items:center;gap:14px}
+.ph .n{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#4f9fb8,#c06aae);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;letter-spacing:0}
+.ex{display:flex;justify-content:center;align-items:baseline;gap:18px;font-weight:800;white-space:nowrap}
+.ex span{display:inline-block}
+.e1{font-size:66px;margin-top:34px;letter-spacing:-1px}
+.e2{font-size:108px;margin-top:6px;letter-spacing:-3px}
+.op{color:#a49dbb;font-weight:600}
+.cmp{margin-top:28px;display:flex;justify-content:center;align-items:center;gap:20px}
+.cmp .old{height:58px;font-size:30px;padding:0 24px;border-radius:29px}
+.cmp .up{height:72px;font-size:42px;padding:0 30px;border-radius:36px}
+.arrow{color:#a49dbb;font-size:36px;font-weight:700}
+.call{margin-top:28px;background:#f4f0fc;border-radius:28px;padding:26px 30px;display:flex;gap:22px;align-items:flex-start}
+.call .ic{flex:none;width:52px;height:52px;border-radius:50%;background:#6650b4;color:#fff;font-weight:800;font-size:30px;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-style:italic}
+.call p{font-size:29px;line-height:1.34;font-weight:500;color:#3a3450}
+.call p b{font-weight:800;color:#262238}
+.call .f{display:inline-block;margin-top:12px;background:#fff;border-radius:16px;padding:8px 18px;font-weight:800;color:#6650b4;font-size:30px}
+.prog{margin-top:34px;display:flex;justify-content:center;align-items:flex-end;gap:12px}
+.pc{display:flex;flex-direction:column;align-items:center;gap:10px}
+.pc .y{font-size:22px;font-weight:600;color:#9a93b0}
+.pc .p{height:70px;min-width:132px;padding:0 18px;border-radius:22px;background:#f1eef8;color:#6650b4;font-weight:800;font-size:38px;display:flex;align-items:center;justify-content:center}
+.pc.last .p{background:linear-gradient(110deg,#4f9fb8,#7b6cc8 55%,#c06aae);color:#fff}
+.pa{font-size:32px;color:#b5aecb;font-weight:700;padding-bottom:16px}
+.e3{font-size:58px;margin-top:26px;letter-spacing:-1px}
+.base{margin-top:26px;text-align:center;font-size:29px;font-weight:600;color:#6a6383}
+.base b{color:#6650b4;font-weight:800}
+.e4{font-size:56px;margin-top:22px;letter-spacing:-1px}
+.e5{font-size:56px;margin-top:20px;letter-spacing:-1px}
+.big{font-size:84px;letter-spacing:-2px}
+</style></head><body>
+<div id="bg"><div class="glow" id="g1"></div><div class="glow" id="g2"></div><div class="glow" id="g3"></div><div class="glow" id="g4"></div></div>
+
+<div id="stage">
+  <div id="title" class="abs"><div id="titlePill">ЖК өзі үшін <span class="dot"></span> 2027 жыл</div></div>
+  <div id="top" class="card">
+    <div><div class="k">Ең төменгі жалақы · 2027</div><div class="v">ЕТЖ — <span class="grad">110 000 ₸</span></div></div>
+    <div class="r"><span class="chip old" id="tOld">2026: 85 000 ₸</span><span class="chip up" id="tUp">+25 000 ₸</span></div>
+  </div>
+  <div class="card row" id="r0" style="top:596px"><div class="acc"></div><div class="num">1</div><div class="lab"><b>МЗЖ</b><i>/ ОПВ</i><small>Міндетті зейнетақы жарнасы</small></div><div class="rate">10%</div><div class="amt"><div class="a">11 000 ₸</div><span class="chip up">+2 500 ₸</span></div></div>
+  <div class="card row" id="r1" style="top:784px"><div class="acc"></div><div class="num">2</div><div class="lab"><b>ӘА</b><i>/ СО</i><small>Әлеуметтік аударымдар</small></div><div class="rate">5%</div><div class="amt"><div class="a">5 500 ₸</div><span class="chip up">+1 250 ₸</span></div></div>
+  <div class="card row" id="r2" style="top:972px"><div class="acc"></div><div class="num">3</div><div class="lab"><b>ЖМЗЖ</b><i>/ ОПВР</i><small>Жұмыс берушінің зейнетақы жарнасы</small></div><div class="rate">4,5%</div><div class="amt"><div class="a">4 950 ₸</div><span class="chip up">+1 975 ₸</span></div></div>
+  <div class="card row" id="r3" style="top:1160px"><div class="acc"></div><div class="num">4</div><div class="lab"><b>МӘМС</b><i>/ ВОСМС</i><small>Медициналық сақтандыру</small></div><div class="rate">1,4 ЕТЖ × 5%</div><div class="amt" style="width:190px"><div class="a">7 700 ₸</div><span class="chip up">+1 750 ₸</span></div></div>
+  <div class="card" id="sum"><div><div class="k">БАРЛЫҒЫ · АЙЫНА</div><div class="v" id="sumV">29 150 ₸</div></div><div class="r"><span class="chip" id="sumUp">+7 475 ₸</span><small>2026 жылмен салыстырғанда</small></div></div>
+  <div class="card" id="note"><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6650b4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div>Төлемдер есепті айдан кейінгі келесі айдың <u id="ul">25-іне дейін</u></div></div>
+</div>
+
+<div id="logoBand"></div>
+<div id="logo"><div class="s"><span class="grad" style="padding:0 16px 14px 6px">Moldir Bolebay</span><svg width="52" height="52" viewBox="0 0 24 24"><defs><linearGradient id="pg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4f9fb8"/><stop offset=".55" stop-color="#7b6cc8"/><stop offset="1" stop-color="#c06aae"/></linearGradient></defs><path d="M4 20l1.2-4.6L15.8 4.8a2.1 2.1 0 013 3L8.2 18.4z" fill="none" stroke="url(#pg)" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.8 6.8l3 3" stroke="url(#pg)" stroke-width="1.8"/></svg></div><div class="t">САЛЫҚ БОЙЫНША КЕҢЕСШІ</div></div>
+
+<!-- step panels -->
+<div class="panel" id="p0">
+  <div class="ph"><span class="n">1</span>МЗЖ / ОПВ · 10%</div>
+  <div class="ex e1"><span id="p0a">110 000</span><span id="p0b"><span class="op">×</span> 10%</span></div>
+  <div class="ex e2"><span id="p0c" class="op">=</span><span id="p0d" class="grad">11 000 ₸</span></div>
+  <div class="cmp" id="p0e"><span class="chip old">2026: 8 500 ₸</span><span class="arrow">→</span><span class="chip up" id="p0f">+2 500 ₸</span></div>
+</div>
+<div class="panel" id="p1">
+  <div class="ph"><span class="n">2</span>ӘА / СО · 5%</div>
+  <div class="ex e1"><span id="p1a">110 000</span><span id="p1b"><span class="op">×</span> 5%</span></div>
+  <div class="ex e2"><span id="p1c" class="op">=</span><span id="p1d" class="grad">5 500 ₸</span></div>
+  <div class="call" id="p1e"><div class="ic">i</div><p><b>Жалақы ЕТЖ-дан жоғары болса:</b><br>алдымен МЗЖ (ОПВ) шегеріледі, қалған сомадан 5% есептеледі<br><span class="f">(Табыс − МЗЖ) × 5%</span></p></div>
+</div>
+<div class="panel" id="p2">
+  <div class="ph"><span class="n">3</span>ЖМЗЖ / ОПВР · жыл сайын +1%</div>
+  <div class="prog">
+    <div class="pc" id="q0"><div class="y">2024</div><div class="p">1,5%</div></div><div class="pa" id="qa0">→</div>
+    <div class="pc" id="q1"><div class="y">2025</div><div class="p">2,5%</div></div><div class="pa" id="qa1">→</div>
+    <div class="pc" id="q2"><div class="y">2026</div><div class="p">3,5%</div></div><div class="pa" id="qa2">→</div>
+    <div class="pc last" id="q3"><div class="y">2027</div><div class="p">4,5%</div></div>
+  </div>
+  <div class="ex e3"><span id="p2a">110 000</span><span id="p2b"><span class="op">×</span> 4,5%</span><span id="p2c" class="op">=</span><span id="p2d" class="grad big">4 950 ₸</span></div>
+</div>
+<div class="panel" id="p3">
+  <div class="ph"><span class="n">4</span>МӘМС / ВОСМС</div>
+  <div class="base" id="p3z">База: <b>ЕТЖ × 1,4</b> · мөлшерлеме: <b>5%</b></div>
+  <div class="ex e4"><span id="p3a">110 000</span><span id="p3b"><span class="op">×</span> 1,4</span><span id="p3c" class="op">=</span><span id="p3d" style="color:#6650b4">154 000 ₸</span></div>
+  <div class="ex e5"><span id="p3e">154 000</span><span id="p3f"><span class="op">×</span> 5%</span><span id="p3g" class="op">=</span><span id="p3h" class="grad big">7 700 ₸</span></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x));
+const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const out=x=>1-Math.pow(1-x,3);
+const back=x=>{const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+const seg=(t,a,d)=>cl((t-a)/d);
+const win=(t,a,b,fi=.45,fo=.4)=>Math.min(out(seg(t,a,fi)),1-io(seg(t,b-fo,fo)));
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+// appear: fade + rise
+function ap(el,t,a,d=.5,dy=22){const k=seg(t,a,d);el.style.opacity=out(k);el.style.transform=`translateY(${(1-out(k))*dy}px)`;}
+// pop: scale with overshoot
+function pop(el,t,a,d=.55,s0=.6){const k=seg(t,a,d);el.style.opacity=out(cl(k*1.6));el.style.transform=`scale(${s0+(1-s0)*back(k)})`;}
+// single soft pulse (0..1)
+const pulse=(t,a,d=1.1)=>{const k=(t-a)/d;return k<0||k>1?0:Math.sin(Math.PI*k);};
+// repeating gentle breathing while active
+const breathe=(t,a)=>0.5-0.5*Math.cos(2*Math.PI*Math.max(0,t-a)/1.8);
+function count(el,t,a,d,from,to,suf=' ₸'){el.textContent=fmt(from+(to-from)*out(seg(t,a,d)))+suf;}
+
+// camera
+const ROWY=[596,784,972,1160].map(y=>y+86);
+const cam=(s,cy,Y)=>({s,tx:540-s*540,ty:Y-s*cy});
+const FULL=cam(1,960,960),TOP=cam(1.1,490,730);
+const ROW=ROWY.map(c=>cam(1.1,c,560));
+const KF=[[0.9,1.6,TOP],[15.0,1.1,ROW[0]],[24.2,1.0,ROW[1]],[38.8,1.0,ROW[2]],[50.6,1.0,ROW[3]],[61.9,1.3,FULL]];
+const ACT={top:[1.2,15.2],r0:[15.4,24.4],r1:[24.4,38.9],r2:[38.9,50.7],r3:[50.7,62.0],sum:[62.0,99]};
+const PAN=[['p0',15.7,24.3],['p1',24.6,38.85],['p2',39.2,50.65],['p3',50.9,61.95]];
+
+function render(t){
+  // background drift
+  $('g1').style.transform=`translate(${Math.sin(t*.21)*40}px,${Math.cos(t*.17)*30}px)`;
+  $('g2').style.transform=`translate(${Math.cos(t*.15)*50}px,${Math.sin(t*.19)*40}px)`;
+  $('g3').style.transform=`translate(${Math.sin(t*.13)*40}px,${Math.cos(t*.11)*30}px)`;
+  $('g4').style.transform=`translate(${Math.cos(t*.12)*30}px,${Math.sin(t*.16)*36}px)`;
+  // camera
+  let c={...FULL};
+  for(const [a,d,to] of KF){if(t>=a){const k=io(seg(t,a,d));c={s:c.s+(to.s-c.s)*k,tx:c.tx+(to.tx-c.tx)*k,ty:c.ty+(to.ty-c.ty)*k};}}
+  $('stage').style.transform=`translate(${c.tx}px,${c.ty}px) scale(${c.s})`;
+  // logo
+  ap($('logo'),t,0,.7,-14);
+  // intro staggered
+  const anyFocus=win(t,1.2,62.2,.8,.9);
+  const act=k=>win(t,ACT[k][0],ACT[k][1],.5,.45);
+  const items=[['title',.15,'top'],['top',.3,'top'],['r0',.45,'r0'],['r1',.6,'r1'],['r2',.75,'r2'],['r3',.9,'r3']];
+  for(const [id,a,key] of items){
+    const el=$(id),k=out(seg(t,a,.6)),A=act(key);
+    const dim=1-.62*anyFocus*(1-A);
+    el.style.opacity=k*dim;
+    const sc=1+.022*A;
+    el.style.transform=`translateY(${(1-k)*30}px) scale(${sc})`;
+    if(id!=='title'){
+      const b=breathe(t,ACT[key][0]);
+      el.style.borderColor=`rgba(123,108,200,${.14+.5*A})`;
+      el.style.boxShadow=`0 12px 34px rgba(80,60,140,.08), 0 0 0 ${A*(4+5*b)}px rgba(123,108,200,${.10*A+.06*A*b}), 0 ${18*A}px ${50*A}px rgba(102,80,180,${.18*A})`;
+    }
+  }
+  // row accent bars
+  ['r0','r1','r2','r3'].forEach(k=>{$(k).querySelector('.acc').style.opacity=act(k);});
+  // title pill pulse at "ЖК өзі үшін"
+  const tp=pulse(t,9.8,1.4)+pulse(t,12.0,1.2)*.6;
+  $('titlePill').style.transform=`scale(${1+.06*tp})`;
+  $('titlePill').style.boxShadow=`0 0 0 ${10*tp}px rgba(102,80,180,${.18*tp})`;
+  // top bar chips & number pulse
+  const tOld=$('tOld'),tUp=$('tUp');
+  if(t<2.5){tOld.style.opacity=1;tOld.style.transform='';tUp.style.opacity=1;tUp.style.transform='';}
+  else{ap(tOld,t,2.8,.6,14);pop(tUp,t,5.4,.6);}
+  const vp=pulse(t,5.6,1.3);
+  $('top').querySelector('.v').style.transform=`scale(${1+.05*vp})`;
+  $('top').querySelector('.v').style.transformOrigin='0 50%';
+  tUp.style.boxShadow=`0 0 0 ${8*pulse(t,5.9,1.2)}px rgba(79,159,184,.22)`;
+  // row amount + chip pulses when result lands
+  const R=[[20.2,22.6],[30.0,30.6],[49.6,50.0],[61.0,61.3]];
+  R.forEach(([ra,rc],i)=>{
+    const row=$('r'+i),a=row.querySelector('.a'),ch=row.querySelector('.chip');
+    const pa=pulse(t,ra,1.0),pc=pulse(t,rc,1.2);
+    a.style.transform=`scale(${1+.1*pa})`;a.style.transformOrigin='100% 50%';
+    ch.style.transform=`scale(${1+.14*pc})`;ch.style.transformOrigin='100% 50%';
+    ch.style.boxShadow=`0 0 0 ${8*pc}px rgba(79,159,184,.25)`;
+  });
+  // panels
+  for(const [id,a,b] of PAN){const el=$(id),w=win(t,a,b,.5,.4);el.style.opacity=w;el.style.transform=`translateY(${(1-w)*40}px) scale(${.97+.03*w})`;el.style.display=w>0?'block':'none';}
+  // P0
+  ap($('p0a'),t,16.6);ap($('p0b'),t,17.6);ap($('p0c'),t,18.8);pop($('p0d'),t,19.0,.6,.7);count($('p0d'),t,19.0,1.2,0,11000);
+  ap($('p0e'),t,21.9);pop($('p0f'),t,22.4,.6,.5);
+  const f0=pulse(t,22.9,1.2);$('p0f').style.boxShadow=`0 0 0 ${12*f0}px rgba(79,159,184,.22)`;
+  // P1
+  ap($('p1a'),t,27.0);ap($('p1b'),t,28.0);ap($('p1c'),t,29.0);pop($('p1d'),t,29.2,.6,.7);count($('p1d'),t,29.2,1.0,0,5500);
+  ap($('p1e'),t,31.6,.6,30);
+  // P2
+  [0,1,2,3].forEach(i=>{pop($('q'+i),t,40.2+i*1.25,.55,.6);if(i<3)ap($('qa'+i),t,40.7+i*1.25,.4,0);});
+  const q3=pulse(t,44.4,1.3);$('q3').querySelector('.p').style.boxShadow=`0 0 0 ${12*q3}px rgba(123,108,200,.22)`;
+  ap($('p2a'),t,46.2);ap($('p2b'),t,47.1);ap($('p2c'),t,48.2);pop($('p2d'),t,48.4,.6,.7);count($('p2d'),t,48.4,1.1,0,4950);
+  // P3
+  ap($('p3z'),t,51.6);
+  ap($('p3a'),t,55.9);ap($('p3b'),t,56.7);ap($('p3c'),t,57.7);pop($('p3d'),t,57.9,.55,.7);count($('p3d'),t,57.9,1.0,110000,154000);
+  ap($('p3e'),t,59.0);ap($('p3f'),t,59.5);ap($('p3g'),t,60.1);pop($('p3h'),t,60.3,.6,.7);count($('p3h'),t,60.3,1.0,0,7700);
+  // summary reveal
+  const s=$('sum'),ks=out(seg(t,62.3,.7));
+  s.style.opacity=ks;
+  const sp=pulse(t,64.9,1.3)+.5*pulse(t,67.8,1.3);
+  s.style.transform=`translateY(${(1-ks)*60}px) scale(${1+.03*sp})`;
+  s.style.boxShadow=`0 18px 40px rgba(102,80,180,.28), 0 0 0 ${14*sp}px rgba(123,108,200,${.16*sp})`;
+  count($('sumV'),t,62.5,2.3,0,29150);
+  const su=$('sumUp');pop(su,t,67.7,.6,.5);const sp2=pulse(t,68.2,1.3);su.style.boxShadow=`0 0 0 ${12*sp2}px rgba(255,255,255,.4)`;
+  // note
+  const n=$('note'),kn=out(seg(t,70.4,.7)),np=pulse(t,71.0,1.4)+.6*pulse(t,73.2,1.3);
+  n.style.opacity=kn;
+  n.style.transform=`translateY(${(1-kn)*40}px) scale(${1+.025*np})`;
+  n.style.borderColor=`rgba(123,108,200,${.14+.45*kn})`;
+  n.style.boxShadow=`0 12px 34px rgba(80,60,140,.10), 0 0 0 ${10*np}px rgba(123,108,200,${.14*np})`;
+  $('ul').style.setProperty('--ul',io(seg(t,72.4,.8)));
+}
+window.render=render;
+render(0);
+</script>
+</body></html>
