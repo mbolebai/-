@@ -339,20 +339,22 @@ NUM_T = [0.30, 5.34, 5.92, 9.82, 13.48, 18.46, 20.96, 22.52, 24.28, 24.98, 29.86
 KEY_T = [1.50, 16.08, 33.12, 35.72, 40.00, 41.30, 42.00, 42.70, 43.70, 59.20]
 SR = 48000
 def pop():
-    n = int(0.09 * SR); t = np.arange(n) / SR
-    f = 1500 * np.exp(-t * 28) + 420
-    ph = 2 * np.pi * np.cumsum(f) / SR
-    env = np.exp(-t * 55) * (1 - np.exp(-t * 3000))
-    s = np.sin(ph) * env
-    click = np.zeros(n); k = int(0.003 * SR); click[:k] = np.random.RandomState(1).randn(k) * np.linspace(1, 0, k) * 0.35
-    return (s + click) * 0.55
+    # short dry "click": no pitch sweep, no tonal tail
+    n = int(0.022 * SR); t = np.arange(n) / SR
+    rs = np.random.RandomState(7)
+    noise = rs.randn(n)
+    noise = noise - np.convolve(noise, np.ones(6) / 6, mode="same")   # keep only the crisp top end
+    env = np.exp(-t * 320)
+    body = np.sin(2 * np.pi * 1800 * t) * np.exp(-t * 450)
+    return (noise * 0.6 + body * 0.4) * env * 0.16
 def tick():
-    n = int(0.045 * SR); t = np.arange(n) / SR
-    s = np.sin(2 * np.pi * 2300 * t) * np.exp(-t * 140) * (1 - np.exp(-t * 4000))
-    return s * 0.22
+    n = int(0.015 * SR); t = np.arange(n) / SR
+    rs = np.random.RandomState(3); noise = rs.randn(n)
+    noise = noise - np.convolve(noise, np.ones(5) / 5, mode="same")
+    return noise * np.exp(-t * 500) * 0.06
 def swell():  # very soft low tone under card transitions
     n = int(0.35 * SR); t = np.arange(n) / SR
-    s = np.sin(2 * np.pi * 180 * t) * np.sin(np.pi * t / t[-1]) ** 2 * 0.06
+    s = np.sin(2 * np.pi * 180 * t) * np.sin(np.pi * t / t[-1]) ** 2 * 0.035
     return s
 
 def build_audio():
