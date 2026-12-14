@@ -1,0 +1,137 @@
+{
+ "name": "s2",
+ "music": "music2.wav",
+ "out": "/home/user/-/reels_output/story_shiitake_prep_1080x1920.mp4",
+ "segments": [
+  {
+   "clip": "10",
+   "start": 0.3,
+   "dur": 3.6
+  },
+  {
+   "clip": "17",
+   "start": 0.0,
+   "dur": 2.6
+  },
+  {
+   "clip": "10",
+   "start": 6.0,
+   "dur": 3.4
+  },
+  {
+   "clip": "10",
+   "start": 24.0,
+   "dur": 3.4,
+   "noisy": true
+  },
+  {
+   "clip": "10",
+   "start": 30.0,
+   "dur": 3.2
+  },
+  {
+   "clip": "10",
+   "start": 72.0,
+   "dur": 4.0,
+   "speed": 1.25
+  },
+  {
+   "clip": "12",
+   "start": 1.0,
+   "dur": 5.0,
+   "speed": 1.3
+  },
+  {
+   "clip": "15",
+   "start": 2.0,
+   "dur": 3.6,
+   "noisy": true
+  },
+  {
+   "clip": "07",
+   "start": 13.0,
+   "dur": 3.6,
+   "speed": 1.2
+  },
+  {
+   "clip": "13",
+   "start": 2.0,
+   "dur": 5.0,
+   "speed": 1.25,
+   "noisy": true
+  },
+  {
+   "clip": "14",
+   "start": 0.0,
+   "dur": 5.0,
+   "noisy": true
+  },
+  {
+   "clip": "15",
+   "start": 6.0,
+   "dur": 5.0,
+   "speed": 1.25,
+   "noisy": true
+  },
+  {
+   "clip": "16",
+   "start": 1.2,
+   "dur": 4.0
+  },
+  {
+   "clip": "16",
+   "start": 13.0,
+   "dur": 4.0
+  },
+  {
+   "clip": "15",
+   "start": 26.0,
+   "dur": 3.4,
+   "noisy": true
+  },
+  {
+   "clip": "10",
+   "start": 86.0,
+   "dur": 4.0,
+   "speed": 1.2
+  },
+  {
+   "clip": "17",
+   "start": 13.4,
+   "dur": 2.5
+  }
+ ],
+ "captions": [
+  {
+   "seg": 0,
+   "off": 0.4,
+   "len": 3.9,
+   "text": "Ертеңге дайындық"
+  },
+  {
+   "seg": 1,
+   "off": 0.6,
+   "len": 4.4,
+   "text": "Шиитаке саңырауқұлақтары"
+  },
+  {
+   "seg": 6,
+   "off": 0.3,
+   "len": 5.0,
+   "text": "Біраз тұруы керек",
+   "sub": "Пісірер алдында ыстық суда жібітемін"
+  },
+  {
+   "seg": 12,
+   "off": 0.4,
+   "len": 5.2,
+   "text": "Алдын ала дайындап қойдым"
+  },
+  {
+   "seg": 15,
+   "off": 0.4,
+   "len": 6.0,
+   "text": "Ертеңге дайын"
+  }
+ ]
+}
