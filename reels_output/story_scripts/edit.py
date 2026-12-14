@@ -87,7 +87,10 @@ caps=cfg['captions']
 for i,c in enumerate(caps): caption(i,c['text'],c.get('sub'))
 # 5) final composite
 inp=['-i',f'{wd}/base.mov','-i',f'{wd}/music.wav','-loop','1','-t',f'{total:.3f}','-i',f'{wd}/brand.png']
-fc=[f"[2:v]format=rgba,fade=t=in:st=0.2:d=0.6:alpha=1[br]","[0:v][br]overlay=0:0[b0]"]; lv='[b0]'
+if cfg.get('brand',True):
+    fc=[f"[2:v]format=rgba,fade=t=in:st=0.2:d=0.6:alpha=1[br]","[0:v][br]overlay=0:0[b0]"]; lv='[b0]'
+else:
+    fc=[]; lv='[0:v]'
 for i,c in enumerate(caps):
     a=round(starts[c['seg']]+c.get('off',0.25),3) if 'seg' in c else c['at']; b=a+c['len']
     inp+=['-loop','1','-t',f'{total:.3f}','-i',f'{wd}/cap{i}.png']; k=3+i
